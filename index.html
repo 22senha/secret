@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teddy Day Love Letter</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 360px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #b30059;
+      margin-bottom: 10px;
+    }
+
+    /* Envelope */
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      margin: 20px auto;
+    }
+
+    .envelope {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 160px;
+      background: #fff;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 50%, #f2f2f2 50%);
+      clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: #ffccd5;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 3;
+    }
+
+    /* Letter */
+    .letter {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%) translateY(140%);
+      width: 90%;
+      height: 200px;
+      background: #fffafc;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.7s ease, opacity 0.4s ease;
+      z-index: 0;
+      opacity: 0;
+      overflow-y: auto;
+    }
+
+    .letter h2 {
+      color: #d63384;
+      margin-top: 0;
+    }
+
+    .letter p {
+      font-size: 14px;
+      color: #444;
+    }
+
+    .decor {
+      font-size: 20px;
+      margin: 8px 0;
+    }
+
+    /* Open state */
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .letter {
+      transform: translateX(-50%) translateY(-20%);
+      z-index: 4;
+      opacity: 1;
+    }
+
+    .open .letter {
+      transform: translateX(-50%) translateY(-20%);
+      z-index: 4;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .open-btn {
+      background: #ff4d6d;
+      color: #fff;
+    }
+
+    .close-btn {
+      background: #6c757d;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🐻 Teddy Day Love 💖</h1>
+
+    <div class="envelope-wrapper" id="envelopeBox">
+      <div class="letter">
+        <h2>My Love 💕</h2>
+        <div class="decor">🎈🎈 ❤️ 💋 🧸</div>
+        <p>
+          Happy Teddy Day, my love! 🧸 Even though miles keep us apart,
+          my heart hugs you tighter than any teddy ever could. 💖
+        </p>
+        <p>
+          Every balloon here carries my kisses 💋, every heart beats your name ❤️,
+          and this teddy reminds you that you’re never alone.
+        </p>
+        <p>
+          One day soon, I’ll replace this letter with real hugs 🤗 and endless cuddles.
+          Until then, keep me close — just like your favorite teddy. 🧸✨
+        </p>
+        <p> And one more thing you deserve all the love😘 , care and happiness . 
+          you  are my light in the darkness. when you're around me, i feel safe and like the luckiest person in the world. 
+         thankuhh guggu , meri kajukatli 💝
+        </p>
+        <p>I love you 😘</p>
+        <div class="decor">❤️ 💋 🎈 🧸 ❤️</div>
+        <p><strong>Forever yours,</strong><br/>Aashi 💗</p>
+      </div>
+
+      <div class="envelope"></div>
+      <div class="flap"></div>
+    </div>
+
+    <div class="buttons">
+      <button class="open-btn" onclick="openEnvelope()">Open 💌</button>
+      <button class="close-btn" onclick="closeEnvelope()">Close ✉️</button>
+    </div>
+  </div>
+
+  <script>
+    const envelopeBox = document.getElementById('envelopeBox');
+
+    function openEnvelope() {
+      envelopeBox.classList.add('open');
+    }
+
+    function closeEnvelope() {
+      envelopeBox.classList.remove('open');
+    }
+  </script>
+</body>
+</html>
+
